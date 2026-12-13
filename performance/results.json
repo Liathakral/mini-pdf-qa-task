@@ -1,0 +1,19 @@
+{
+  "disclaimer": "Deterministic local retrieval proxy benchmark. The deliberately weak baseline uses tiny fixed character windows; this is not a measurement of the previous production configuration, LLM answer quality, or hosted API latency.",
+  "corpusDocuments": 4,
+  "evaluationQuestions": 4,
+  "runs": 100,
+  "baseline": {
+    "method": "intentionally naive: 90-character windows, no overlap",
+    "chunks": 10,
+    "retrievalRecallAt2Percent": 75,
+    "totalMs": 9.69
+  },
+  "improved": {
+    "method": "paragraph/sentence-aware chunks with 80-character overlap",
+    "chunks": 3,
+    "retrievalRecallAt2Percent": 100,
+    "totalMs": 1.33
+  },
+  "generatedAt": "2026-12-13T00:46:34.918Z"
+}

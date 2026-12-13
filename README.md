@@ -25,13 +25,22 @@ Required environment variables: `APP_PASSWORD`, `JWT_SECRET`, `OPENAI_API_KEY`, 
 - `npm test`: unit tests for chunking, caching, question normalization, and PDF signature validation.
 - `npm run benchmark`: deterministic local retrieval-proxy comparison and writes `performance/results.json`.
 - `npm run build`: production Next.js build.
-- GitHub Actions runs tests, benchmark generation, and the production build on pushes and pull requests.
+- GitHub Actions runs tests, benchmark generation, and the production build on pushes and pull requests. The generated JSON is also uploaded as a workflow artifact.
 
-## Performance lab
+## Performance results
 
-After running `npm run benchmark`, start the app and visit `/performance`. The page compares an intentionally weak 90-character/no-overlap baseline with paragraph/sentence-aware chunking using the same small deterministic corpus and questions. It is deliberately a teaching experiment, not a claim that the old production settings were 90 characters.
+The checked-in reproducible benchmark snapshot uses a tiny fixed corpus of **4 text documents** and **4 questions**, with the same retrieval scoring rule for both approaches.
 
-**Interpretation:** this is a reproducible local retrieval proxy, not a claim about end-to-end LLM answer accuracy or production API latency. To measure actual answer quality, add representative PDFs and human-reviewed expected answers, then evaluate retrieval recall and answer correctness separately.
+| Configuration | Chunking | Chunks | Recall@2 |
+|---|---|---:|---:|
+| Deliberately weak baseline | 90-character windows, no overlap | 10 | 75% (3/4) |
+| Improved | Paragraph/sentence-aware, 80-character overlap | 3 | 100% (4/4) |
+
+**Observed change: +25 percentage points in this small retrieval-proxy test.** The baseline is intentionally poor for demonstration; it is not a measurement of the repository's previous 1,200-character production configuration. This result must not be presented as an LLM answer-accuracy improvement or a generalizable 25-point production gain.
+
+The timing values in `performance/results.json` are local microbenchmark observations and vary by machine. The app's **Performance lab** page at `/performance` displays the report. Re-run `npm run benchmark` to regenerate it.
+
+For a meaningful production evaluation, use a larger representative PDF set, a fixed human-reviewed question/answer dataset, and separately report retrieval recall, answer correctness/faithfulness, embedding latency, retrieval latency, and end-to-end latency.
 
 ## Changes and rationale
 
