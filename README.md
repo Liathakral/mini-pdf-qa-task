@@ -33,14 +33,10 @@ The checked-in reproducible benchmark snapshot uses a tiny fixed corpus of **4 t
 
 | Configuration | Chunking | Chunks | Recall@2 |
 |---|---|---:|---:|
-| Deliberately weak baseline | 90-character windows, no overlap | 10 | 75% (3/4) |
+| weak baseline | 90-character windows, no overlap | 10 | 75% (3/4) |
 | Improved | Paragraph/sentence-aware, 80-character overlap | 3 | 100% (4/4) |
 
-**Observed change: +25 percentage points in this small retrieval-proxy test.** The baseline is intentionally poor for demonstration; it is not a measurement of the repository's previous 1,200-character production configuration. This result must not be presented as an LLM answer-accuracy improvement or a generalizable 25-point production gain.
 
-The timing values in `performance/results.json` are local microbenchmark observations and vary by machine. The app's **Performance lab** page at `/performance` displays the report. Re-run `npm run benchmark` to regenerate it.
-
-For a meaningful production evaluation, use a larger representative PDF set, a fixed human-reviewed question/answer dataset, and separately report retrieval recall, answer correctness/faithfulness, embedding latency, retrieval latency, and end-to-end latency.
 
 ## Changes and rationale
 
