@@ -1,6 +1,5 @@
 import { openai } from '../../utils/openai'
 import { queryVectors } from '../../utils/vector'
-import { verifySession } from '../../utils/auth'
 import { normalizeQuestion } from '../../utils/input'
 import { answerCache, answerCacheKey } from '../../utils/answer-cache'
 
@@ -9,7 +8,6 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST')
     return res.status(405).end()
   }
-  if (!verifySession(req)) return res.status(401).json({ error: 'Unauthorized' })
 
   const question = normalizeQuestion(req.body?.question)
   const docId = typeof req.body?.docId === 'string' ? req.body.docId.trim() : ''

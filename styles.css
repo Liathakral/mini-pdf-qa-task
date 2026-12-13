@@ -1,2 +1,35 @@
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#f7f7f8; color:#111 }
-input, button { font-size:14px }
+* { box-sizing: border-box; }
+html, body, #__next { min-height:100%; }
+body { margin:0; background:#171717; color:#fff; font-family:Arial,Helvetica,sans-serif; }
+button,input,textarea { font:inherit; }
+.page-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:28px 18px; }
+.app-panel { width:min(100%, 660px); padding:19px 20px 15px; border-radius:14px; background:linear-gradient(115deg,#8c28ee 0%,#7520c8 54%,#5d159f 100%); box-shadow:0 18px 55px #0008; }
+.app-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:17px; }
+.app-header h1 { margin:0; color:#fff; font-size:14px; font-weight:700; letter-spacing:-.2px; }
+.performance-link { color:#fff; background:#ffffff2b; border:1px solid #ffffff35; border-radius:5px; padding:5px 9px; font-size:9px; text-decoration:none; }
+.performance-link:hover { background:#ffffff40; }
+.workflow-grid { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+.workflow-card { min-width:0; min-height:168px; padding:13px 12px 12px; border-radius:9px; background:#25152f; box-shadow:0 6px 15px #310b4b35; }
+.workflow-card h2 { margin:0 0 12px; font-size:11px; font-weight:700; color:#fff; }
+.file-row { min-height:31px; display:flex; align-items:center; gap:7px; margin-bottom:9px; overflow:hidden; }
+.file-picker { flex:0 0 auto; padding:6px 8px; border-radius:4px; background:#8e2bea; color:#fff; font-size:9px; cursor:pointer; }
+.file-row input[type=file] { width:100%; min-width:0; color:#d8cce2; font-size:9px; }
+.file-row input[type=file]::file-selector-button { display:none; }
+.workflow-card textarea { display:block; width:100%; height:66px; resize:vertical; border:0; border-radius:4px; padding:9px; background:#303030; color:#fff; font-size:10px; line-height:1.5; outline:none; }
+.workflow-card textarea::placeholder { color:#aaa; }
+.workflow-card textarea:focus { box-shadow:0 0 0 1px #b77be9; }
+.workflow-card textarea:disabled { opacity:.7; }
+.action-button { width:100%; min-height:27px; margin-top:8px; border:0; border-radius:4px; background:#8d2be8; color:#fff; font-size:9px; font-weight:700; cursor:pointer; }
+.action-button:hover:not(:disabled) { background:#a64af2; }
+.action-button:disabled { opacity:.48; cursor:not-allowed; }
+.file-status { display:flex; align-items:center; gap:6px; margin:8px 0 0; overflow:hidden; color:#e5d6f0; font-size:9px; text-overflow:ellipsis; white-space:nowrap; }
+.status-dot { flex:0 0 6px; width:6px; height:6px; border-radius:50%; background:#74e2a3; }
+.error-message { margin:12px 0 0; padding:9px 11px; border:1px solid #ffb4b4; border-radius:6px; background:#4b1d37; color:#ffe0e0; font-size:11px; }
+.answer-panel { margin-top:13px; padding:13px; border:1px solid #b77be9; border-radius:8px; background:#25152f; }
+.answer-heading { margin-bottom:8px; color:#e4c6ff; font-size:10px; font-weight:700; }
+.answer-heading span { color:#c9b3d8; font-weight:400; }
+.answer-text { color:#fff; font-size:11px; line-height:1.65; white-space:pre-wrap; }
+.source-list { margin-top:10px; color:#d6c1e6; font-size:9px; line-height:1.6; }
+.source-list strong { color:#fff; }
+.app-footer { display:flex; justify-content:space-between; margin-top:12px; color:#e3cbf5; font-size:8px; opacity:.85; }
+@media (max-width:520px) { .page-wrap { padding:18px 12px; align-items:flex-start; } .app-panel { padding:16px 13px 13px; } .workflow-grid { grid-template-columns:1fr; } .workflow-card { min-height:140px; } }

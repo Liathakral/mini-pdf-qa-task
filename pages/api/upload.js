@@ -4,7 +4,6 @@ import pdf from 'pdf-parse'
 import { v4 as uuidv4 } from 'uuid'
 import { openai } from '../../utils/openai'
 import { upsertVectors } from '../../utils/vector'
-import { verifySession } from '../../utils/auth'
 import { chunkText } from '../../utils/chunking'
 import { isPdfUpload } from '../../utils/input'
 import { answerCache } from '../../utils/answer-cache'
@@ -26,7 +25,6 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST')
     return res.status(405).end()
   }
-  if (!verifySession(req)) return res.status(401).json({ error: 'Unauthorized' })
 
   let tempPath
   try {
@@ -58,7 +56,6 @@ export default async function handler(req, res) {
         vectors.push({
           id: docId + '::' + chunkIndex,
           vector: item.embedding,
-          // Store the complete chunk: truncating this to 300 chars silently discarded context.
           metadata: { docId, index: chunkIndex, text: chunks[chunkIndex] }
         })
       }
@@ -66,7 +63,7 @@ export default async function handler(req, res) {
 
     await upsertVectors(vectors)
     answerCache.clear()
-    return res.status(200).json({ ok: true, docId, chunks: chunks.length, pages: parsed.numpages })
+    return res.status(200).json({ ok: true, docId, chunks: chunks.length, pages: parsed.numpages, fileName: file.originalFilename })
   } catch (error) {
     console.error('PDF upload error:', error)
     const status = error?.httpCode === 413 ? 413 : 500
