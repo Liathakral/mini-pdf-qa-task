@@ -48,9 +48,4 @@ The checked-in reproducible benchmark snapshot uses a tiny fixed corpus of **4 t
 - Add source labels and conservative prompt instructions: make answers easier to inspect and discourage unsupported answers.
 - Require a strong JWT secret and secure cookie settings in production.
 
-## Limitations
 
-- Scanned/image-only PDFs need OCR; this app reports when no selectable text is extracted.
-- Upstash Vector metadata limits should be checked against your account/provider limits when uploading unusually large chunks.
-- The in-memory answer cache is per server process; use Redis for shared caching across multiple instances.
-- PDF content is untrusted input. The model prompt treats it as evidence, not instructions, but this is not a complete prompt-injection defense.
