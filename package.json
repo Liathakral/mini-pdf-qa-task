@@ -1,11 +1,13 @@
 {
   "name": "mini-pdf-qa",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "node --test --experimental-default-type=module utils/auth.test.js",
+    "benchmark": "node --experimental-default-type=module scripts/benchmark.js"
   },
   "dependencies": {
     "@upstash/vector": "1.1.5",
