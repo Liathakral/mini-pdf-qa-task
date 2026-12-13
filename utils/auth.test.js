@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { chunkText } from './chunking'
-import { LRUCache } from './lru-cache'
-import { normalizeQuestion, isPdfUpload } from './input'
+import { chunkText } from './chunking.js'
+import { LRUCache } from './lru-cache.js'
+import { normalizeQuestion, isPdfUpload } from './input.js'
 
 test('chunking returns no chunks for empty input', () => {
   assert.deepEqual(chunkText('   '), [])

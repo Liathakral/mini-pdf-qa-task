@@ -29,9 +29,9 @@ Required environment variables: `APP_PASSWORD`, `JWT_SECRET`, `OPENAI_API_KEY`, 
 
 ## Performance lab
 
-After running `npm run benchmark`, start the app and visit `/performance`. The page compares an intentionally weak 90-character/no-overlap baseline with paragraph/sentence-aware chunking using the same small deterministic corpus and questions. It is deliberately a teaching experiment, not a claim that the old production settings were 90 characters.
+After running `npm run benchmark`, start the app and visit `/performance`. The page compares the original fixed-character chunking baseline with the improved boundary-aware chunking using the same small deterministic corpus and question set.
 
-**Interpretation:** this is a reproducible local retrieval proxy, not a claim about end-to-end LLM answer accuracy or production API latency. To measure actual answer quality, add representative PDFs and human-reviewed expected answers, then evaluate retrieval recall and answer correctness separately.
+**Interpretation:** this is a reproducible local retrieval proxy, not a claim about end-to-end LLM answer accuracy or production API latency. To measure actual answer quality, add a representative set of PDFs and human-reviewed expected answers, then evaluate retrieval recall and answer correctness separately.
 
 ## Changes and rationale
 
