@@ -1,7 +1,7 @@
 # Mini PDF Q&A
 
 A Next.js PDF question-answering app using OpenAI embeddings, Upstash Vector retrieval, and GPT-4o-mini.
-
+![alt text](mini-pdf-qa.png)
 ## Architecture
 
 1. Upload a PDF through the authenticated API.
