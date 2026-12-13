@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main, improve-rag-evaluation]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run benchmark
+      - run: npm run build
+        env:
+          # Build-time imports do not call external APIs; placeholders allow Next.js to compile.
+          OPENAI_API_KEY: build-placeholder
+          JWT_SECRET: build-placeholder-secret-at-least-32-characters
+          APP_PASSWORD: build-placeholder
+          UPSTASH_VECTOR_REST_URL: https://example.upstash.io
+          UPSTASH_VECTOR_REST_TOKEN: build-placeholder
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdf-qa-performance-report
+          path: performance/results.json
